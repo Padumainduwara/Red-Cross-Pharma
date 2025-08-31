@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Register</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ecf0f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .register-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .register-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .register-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .register-container form .input-field {
+            margin-bottom: 10px;
+        }
+
+        .register-container form .input-field input,
+        .register-container form .input-field select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .register-container form .input-field select {
+            appearance: none;
+        }
+
+        .register-container form .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .register-container form .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .register-container .message {
+            margin-top: 20px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Register New User</h2>
+        <form action="adminregister.php" method="post" class="registerForm" >
+            <div class="input-field">
+                <label for="username">Username</label>
+                <input type="text" name="username" placeholder="Username" required />
+                    
+            </div>
+            <div class="input-field">
+                <label for="email">Email</label>
+                 <input type="email" name="email" placeholder="Email" required />
+                     </div>
+            <div class="input-field">
+                <label for="password">Password</label>
+                <input type="password" name="password" placeholder="Password" required />
+                   </div>
+            <div class="input-field">
+                <label for="role">Role</label>
+                <select id="role" name="role" required>
+                    <option value="customer">Customer</option>
+                    <option value="admin">Admin</option>
+                    <option value="staff">Staff</option>
+                </select>
+            </div>
+            <input type="submit" value="Register" class="btn"/>
+        </form>
+        <div class="message" id="message"></div>
+    </div>
+</body>
+</html>

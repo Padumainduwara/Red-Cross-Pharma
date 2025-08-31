@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-dashboard {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background-color: #1abc9c;
+            text-align: center;
+        }
+
+        .sidebar-nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar-nav li {
+            padding: 15px 20px;
+        }
+
+        .sidebar-nav a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar-nav a:hover {
+            background-color: #34495e;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            background-color: #ecf0f1;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            align-items: center;
+        }
+
+        .header-left .menu-toggle {
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dashboard {
+            padding: 20px;
+        }
+
+        .dashboard h1 {
+            margin-bottom: 20px;
+        }
+
+        .dashboard-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 20px;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            position: relative;
+            min-width: 200px;
+        }
+
+        .card-red {
+            background-color: #e74c3c;
+        }
+
+        .card-green {
+            background-color: #2ecc71;
+        }
+
+        .card-orange {
+            background-color: #f39c12;
+        }
+
+        .card-blue {
+            background-color: #3498db;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 48px;
+        }
+
+        .card p {
+            margin: 10px 0;
+        }
+
+        .card a {
+            color: white;
+            text-decoration: none;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Styles */
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-right {
+                margin-top: 10px;
+            }
+
+            .dashboard-cards {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                position: absolute;
+                left: -200px;
+                transition: left 0.3s;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .dashboard-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Posts</a></li>
+                    <li><a href="#">Comments</a></li>
+                    <li><a href="#">Pages</a></li>
+                    <li><a href="register-admin.html">Users</a></li> <!-- Link to the registration page -->
+                    <li><a href="#">Analytics</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle">&#9776;</button>
+                </div>
+                <div class="header-right">
+                    <a href="#">Home</a>
+                    <div class="dropdown">
+                        <button class="dropbtn">Admin</button>
+                        <div class="dropdown-content">
+                            <a href="#">Profile</a>
+                            <a href="#">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <section class="dashboard">
+                <h1>Dashboard</h1>
+                <div class="dashboard-cards">
+                    <div class="card card-red">
+                        <h2>6</h2>
+                        <p>Posts</p>
+                        <a href="#">See all</a>
+                    </div>
+                    <div class="card card-green">
+                        <h2>0</h2>
+                        <p>Comments</p>
+                        <a href="#">See all</a>
+                    </div>
+                    <div class="card card-orange">
+                        <h2>0</h2>
+                        <p>Pages</p>
+                        <a href="#">See all</a>
+                    </div>
+                    <div class="card card-blue">
+                        <h2>6</h2>
+                        <p>Users</p>
+                        <a href="#">See all</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

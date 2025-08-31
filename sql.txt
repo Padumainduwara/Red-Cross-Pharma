@@ -1,0 +1,117 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1:3306
+-- Generation Time: Jul 19, 2024 at 05:27 PM
+-- Server version: 8.2.0
+-- PHP Version: 8.2.13
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+--
+-- Database: `red_cross_pharma`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `prescriptions`
+--
+
+DROP TABLE IF EXISTS `prescriptions`;
+CREATE TABLE IF NOT EXISTS `prescriptions` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `patient_name` varchar(255) NOT NULL,
+  `patient_age` int DEFAULT NULL,
+  `contact_no` varchar(20) NOT NULL,
+  `delivery_option` varchar(50) NOT NULL,
+  `prescription_file` varchar(255) NOT NULL,
+  `message` text,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `prescriptions`
+--
+
+INSERT INTO `prescriptions` (`id`, `patient_name`, `patient_age`, `contact_no`, `delivery_option`, `prescription_file`, `message`) VALUES
+(1, 'lakmal', 45, '0772987651', 'home', 'uploads/kids-fashion.jpg', 'very nice'),
+(2, 'lakmal', 45, '0772987651', 'home', 'uploads/kids-fashion.jpg', 'very nice'),
+(3, 'lakmal', 45, '0772987651', 'home', 'uploads/0203209589WHT-3_mens_t-Shirt_Fashion_Bug_Sri_Lanka.jpg', 'Leave at door'),
+(4, 'Kavindu', 20, '0772987651', 'home', 'uploads/Screenshot (2).png', 'My prescription');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+DROP TABLE IF EXISTS `products`;
+CREATE TABLE IF NOT EXISTS `products` (
+  `productid` int NOT NULL AUTO_INCREMENT,
+  `productname` varchar(50) NOT NULL,
+  `quantity` int NOT NULL,
+  `price` varchar(20) NOT NULL,
+  `mfd` varchar(20) NOT NULL,
+  `exp` varchar(20) NOT NULL,
+  `batchno` int NOT NULL,
+  `image` varchar(255) NOT NULL,
+  `description` varchar(200) NOT NULL,
+  `category` varchar(100) NOT NULL,
+  PRIMARY KEY (`productid`)
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`productid`, `productname`, `quantity`, `price`, `mfd`, `exp`, `batchno`, `image`, `description`, `category`) VALUES
+(5, 'asprin', 20, '200', '2024-08-09', '2024-07-03', 56, '780c26d9f37cc776e63ce0d883877aaf.png', 'dfsdfsdfsds', 'over_the_counter');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `store`
+--
+
+DROP TABLE IF EXISTS `store`;
+CREATE TABLE IF NOT EXISTS `store` (
+  `store_id` int NOT NULL AUTO_INCREMENT,
+  `store_name` varchar(50) NOT NULL,
+  `store_address` varchar(50) NOT NULL,
+  PRIMARY KEY (`store_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `phone` int NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `age` int NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=MyISAM AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `phone`, `email`, `age`, `password`, `role`) VALUES
+(10, 'kavindu', 0, 'kavindu1@gmail.com', 0, '$2y$10$PGsyOKmJGVU00DpBuOtLMu39VgCkGkrkFQ8/AEvs1Z5yl8AJWGqea', 'admin'),
+(5, 'Nigel', 0, 'nigel@gmail.com', 0, '$2y$10$QFjxA4bh9UwRAaqdzh9Diugn0L2twgix8cYbh9qvrBE3sKnUGQEp6', 'admin'),
+(7, 'john', 772981765, 'johncena@gmail.com', 18, '$2y$10$lnQg86kOazJPJ4C1gpZgk.zmhxRqgDiAfBWGNC/GICOTVwiNlJRaO', 'customer'),
+(8, 'Kavindu', 775569659, 'kavindu2@gmail.com', 20, '$2y$10$.TPET6hJf.ADLL0iUPVNX.K44fSzlA8ht8TkO951kIqtYKbJIoTSq', 'customer'),
+(11, 'Rolling', 1234567891, 'rolling@gmail.com', 20, '$2y$10$aJkKyUiitlrWiDjmU5HA2O3wdc7X.IRb8DRprHL0f.gaAJTpX/NAe', 'customer');
+COMMIT;

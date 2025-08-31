@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Booking Confirmation & Invoice</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General Styling */
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            background-color: #262626;
+            color: #f6f6f6;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .confirmation {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .confirmation h3 {
+            font-size: 20px;
+        }
+        
+        .confirmation p {
+            margin: 10px 0;
+        }
+        
+        button {
+            background-color: #262626;
+            color: #f6f6f6;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #444;
+        }
+        
+        .invoice {
+            padding: 20px;
+        }
+        
+        .invoice-header h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .invoice-details p {
+            margin: 5px 0;
+        }
+        
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .invoice-table th,
+        .invoice-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .invoice-total {
+            text-align: right;
+            margin-top: 20px;
+        }
+        
+        .tracking {
+            padding: 20px;
+            border-top: 1px solid #ccc;
+        }
+        
+        .tracking h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .tracking-details p {
+            margin: 5px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .confirmation,
+            .invoice,
+            .tracking {
+                padding: 10px;
+            }
+            .invoice-table th,
+            .invoice-table td {
+                padding: 5px;
+            }
+            .invoice-total p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">
+            <h2>Booking Confirmation</h2>
+        </div>
+        <div class="confirmation">
+            <h3>Thank you for your booking,
+                <span id="customer-name">John Doe</span>!</h3>
+            <p>Your booking ID is <span id="booking-id">123456789</span>.</p>
+            <p>An invoice has been generated and sent to your email address: <span id="customer-email">john.doe@example.com</span></p><button id="download-invoice">Download Invoice</button>
+        </div>
+        <div class="invoice" id="invoice">
+            <div class="invoice-header">
+                <h2>Invoice</h2>
+                <p>Booking ID: <span id="invoice-booking-id">123456789</span></p>
+            </div>
+            <div class="invoice-details">
+                <p><strong>Name:</strong> <span id="invoice-customer-name">John Doe</span></p>
+                <p><strong>Email:</strong> <span id="invoice-customer-email">john.doe@example.com</span></p>
+                <p><strong>Address:</strong> <span id="invoice-customer-address">123 Main Street,
+        Anytown, USA</span></p>
+            </div>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-items">
+                </tbody>
+            </table>
+            <div class="invoice-total">
+                <p><strong>Subtotal:</strong> $<span id="invoice-subtotal">88.00</span></p>
+                <p><strong>Shipping:</strong> Free</p>
+                <p><strong>Total:</strong> $<span id="invoice-total">88.00</span></p>
+            </div>
+        </div>
+        <div class="tracking">
+            <h2>Track Your Order</h2>
+            <div class="tracking-details">
+                <p><strong>Order Status:</strong> <span id="order-status">In Transit</span></p>
+                <p><strong>Estimated Delivery:</strong> <span id="delivery-date">June 25, 2024</span></p>
+                <p><strong>Tracking Number:</strong> <span id="tracking-number">TRACK123456</span></p>
+            </div>
+            <button id="track-order">Track Order</button>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script>
+        const invoiceItems = [{
+            product: 'Medicine A',
+            quantity: 2,
+            price: 44.00,
+            total: 88.00
+        }];
+        const invoiceItemsContainer = document.getElementById('invoice-items');
+
+        invoiceItems.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.product}</td>
+                <td>${item.quantity}</td>
+                <td>$${item.price.toFixed(2)}</td>
+                <td>$${item.total.toFixed(2)}</td>
+            `;
+            invoiceItemsContainer.appendChild(row);
+        });
+        document.getElementById('download-invoice').addEventListener('click', () => {
+            const element = document.getElementById('invoice');
+            html2pdf()
+                .from(element)
+                .save('invoice.pdf');
+        });
+        document.getElementById('track-order').addEventListener('click', () => {
+            window.location.href = 'delivery.html';
+        });
+    </script>
+</body>
+
+</html>

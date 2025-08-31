@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Tracking with Maps</title>
+    <style>
+        /* General Styling */
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            background-color: #262626;
+            color: #f6f6f6;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .tracking-form {
+            padding: 20px;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .tracking-form label {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .tracking-form input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .tracking-form button {
+            background-color: #262626;
+            color: #f6f6f6;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .tracking-form button:hover {
+            background-color: #444;
+        }
+        
+        .tracking-details {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .tracking-details .details-column {
+            flex: 1;
+            padding-right: 20px;
+        }
+        
+        .map {
+            flex: 1;
+            height: 300px;
+            /* Adjust height as needed */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .tracking-images {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .tracking-images img {
+            width: 30%;
+            border-radius: 4px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 600px) {
+            .tracking-form {
+                padding: 10px;
+            }
+            .tracking-form input[type="text"] {
+                font-size: 14px;
+            }
+            .tracking-details {
+                padding: 10px;
+                flex-direction: column;
+            }
+            .map {
+                height: 200px;
+                /* Adjust height as needed */
+            }
+            .tracking-images {
+                flex-direction: column;
+                align-items: center;
+            }
+            .tracking-images img {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">
+            <h2>Delivery Tracking with Maps</h2>
+        </div>
+        <div class="tracking-form">
+            <label for="tracking-id">Enter Order ID:</label>
+            <input type="text" id="tracking-id" placeholder="Enter order ID...">
+            <button id="track-btn">Track</button>
+        </div>
+        <div class="tracking-details" id="tracking-details">
+            <div class="details-column">
+                <h3>Tracking Details</h3>
+                <p><strong>Order Status:</strong> <span id="order-status">In Progress</span></p>
+                <p><strong>Estimated Delivery:</strong> <span id="delivery-date">June 25, 2024</span></p>
+                <p><strong>Tracking Number:</strong> <span id="tracking-number">TRACK123456</span></p>
+            </div>
+            <div class="details-column">
+                <h3>Map</h3>
+                <div id="map" class="map"></div>
+            </div>
+        </div>
+        <div class="tracking-images">
+            <img src="packing.jpg" alt="Product Packing" id="packing-img">
+            <img src="delivery.jpg" alt="Delivery in Progress" id="delivery-img">
+            <img src="received.jpg" alt="Order Received" id="received-img">
+        </div>
+    </div>
+
+    <script>
+        let map;
+        let directionsService;
+        let directionsRenderer;
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById("map"), {
+                center: {
+                    lat: 0,
+                    lng: 0
+                }, // Initial center coordinates (change as per requirement)
+                zoom: 12, // Initial zoom level (change as per requirement)
+            });
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer({
+                map,
+                suppressMarkers: true, // Do not show default markers
+            });
+        }
+
+        // Function to calculate and display route
+        function displayRoute(origin, destination) {
+            const request = {
+                origin,
+                destination,
+                travelMode: google.maps.TravelMode.DRIVING,
+            };
+            directionsService.route(request, (result, status) => {
+                if (status == google.maps.DirectionsStatus.OK) {
+                    directionsRenderer.setDirections(result);
+                } else {
+                    console.error("Directions request failed due to " + status);
+                }
+            });
+        }
+
+        // Mock data for tracking (replace with actual API call)
+        const mockTrackingData = {
+            status: 'In Progress',
+            estimatedDelivery: 'June 25, 2024',
+            trackingNumber: 'TRACK123456',
+            origin: 'Starting Point', // Example: Replace with actual origin address or coordinates
+            destination: 'Destination', // Example: Replace with actual destination address or coordinates
+        };
+
+        // Function to fetch tracking details
+        function fetchTrackingDetails(orderId) {
+            // Simulating API call with mock data
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(mockTrackingData);
+                }, 1000); // Simulate delay of 1 second (1000 milliseconds)
+            });
+        }
+
+        // Function to display tracking details
+        function displayTrackingDetails(data) {
+            document.getElementById('order-status').textContent = data.status;
+            document.getElementById('delivery-date').textContent = data.estimatedDelivery;
+            document.getElementById('tracking-number').textContent = data.trackingNumber;
+
+            // Display route on map
+            displayRoute(data.origin, data.destination);
+        }
+
+        // Event listener for Track button
+        document.getElementById('track-btn').addEventListener('click', async() => {
+            const orderId = document.getElementById('tracking-id').value.trim();
+            if (orderId === '') {
+                alert('Please enter a valid order ID.');
+                return;
+            }
+
+            try {
+                const trackingData = await fetchTrackingDetails(orderId);
+                displayTrackingDetails(trackingData);
+            } catch (error) {
+                console.error('Error fetching tracking details:', error);
+                alert('Failed to fetch tracking details. Please try again later.');
+            }
+        });
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initMap" async defer></script>
+</body>
+
+</html>

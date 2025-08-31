@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMart</title>
+    <link rel="shortcut icon" href="./assets/images/logo/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="./assets/css/style-prefix.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .containercontact {
+            margin-top: 100px;
+            background: #fff;
+            border-radius: 6px;
+            padding: 20px 60px 30px 40px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .containercontact .content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .containercontact .content .left-side {
+            width: 25%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            position: relative;
+        }
+        
+        .content .left-side::before {
+            content: '';
+            position: absolute;
+            height: 70%;
+            width: 2px;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #afafb6;
+        }
+        
+        .content .left-side .details {
+            margin: 14px;
+            text-align: center;
+        }
+        
+        .content .left-side .details i {
+            font-size: 30px;
+            color: hsl(0, 93%, 39%);
+            margin-bottom: 10px;
+        }
+        
+        .content .left-side .details .topic {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .content .left-side .details .text-one,
+        .content .left-side .details .text-two {
+            font-size: 14px;
+            color: #afafb6;
+        }
+        
+        .containercontact .content .right-side {
+            width: 75%;
+            margin-left: 75px;
+        }
+        
+        .content .right-side .topic-text {
+            font-size: 23px;
+            font-weight: 600;
+            color: #e41919;
+        }
+        
+        .right-side .input-box {
+            height: 50px;
+            width: 100%;
+            margin: 12px 0;
+        }
+        
+        .right-side .input-box input,
+        .right-side .input-box textarea {
+            height: 100%;
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: #F0F1F8;
+            border-radius: 6px;
+            padding: 0 15px;
+            resize: none;
+        }
+        
+        .right-side .message-box {
+            min-height: 110px;
+        }
+        
+        .right-side .input-box textarea {
+            padding-top: 6px;
+        }
+        
+        .right-side .button {
+            display: inline-block;
+            margin-top: 12px;
+        }
+        
+        .right-side .button input[type="button"] {
+            color: #fff;
+            font-size: 18px;
+            outline: none;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: hsl(0, 96%, 38%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .button input[type="button"]:hover {
+            background: #d30505;
+        }
+        
+        @media (max-width: 950px) {
+            .container {
+                width: 90%;
+                padding: 30px 40px 40px 35px;
+            }
+            .container .content .right-side {
+                width: 75%;
+                margin-left: 55px;
+            }
+        }
+        
+        @media (max-width: 820px) {
+            .containercontact {
+                margin: 40px 0;
+                height: 100%;
+            }
+            .containercontact .content {
+                flex-direction: column-reverse;
+            }
+            .containercontact .content .left-side {
+                width: 100%;
+                flex-direction: row;
+                margin-top: 40px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .containercontact .content .left-side::before {
+                display: none;
+            }
+            .containercontact .content .right-side {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+
+        <div class="header-top">
+
+            <div class="container">
+
+                <ul class="header-social-container">
+
+                    <li>
+                        <a href="#" class="social-link">
+                            <ion-icon name="logo-facebook"></ion-icon>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="social-link">
+                            <ion-icon name="logo-twitter"></ion-icon>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="social-link">
+                            <ion-icon name="logo-instagram"></ion-icon>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="social-link">
+                            <ion-icon name="logo-linkedin"></ion-icon>
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="header-alert-news">
+                    <p>
+                        <b>Free Shipping</b> This Week Order Over - $25
+                    </p>
+                </div>
+
+                <div class="header-top-actions">
+
+                    <select name="currency">
+
+            <option value="usd">LKR &dollar;</option>
+            <option value="eur">USD &euro;</option>
+
+          </select>
+                    <select name="language">
+            <option value="en-US">English</option>
+            <option value="es-ES">Sinhala</option>
+          </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <a href="#" class="header-logo">
+                    <img src="./assets/images/logo/logo.png" alt="Anon's logo" width="120" height="36">
+                </a>
+
+                <div class="header-search-container">
+                    <input type="search" name="search" class="search-field" placeholder="Enter your product name...">
+                    <button class="search-btn">
+                        <ion-icon name="search-outline"></ion-icon>
+                    </button>
+                </div>
+
+                <div class="header-user-actions">
+                    <a href="./login/index.html">
+                        <button class="action-btn">
+                            <ion-icon name="person-outline"></ion-icon>
+                        </button>
+                    </a>
+
+                    <a href="https://example.com/wishlist">
+                        <button class="action-btn">
+                            <ion-icon name="heart-outline"></ion-icon>
+                            <span class="count">0</span>
+                        </button>
+                    </a>
+
+                    <a href="https://example.com/cart.html">
+                        <button class="action-btn">
+                            <ion-icon name="bag-handle-outline"></ion-icon>
+                            <span class="count">0</span>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <nav class="desktop-navigation-menu">
+
+            <div class="container">
+
+                <ul class="desktop-menu-category-list">
+
+                    <li class="menu-category">
+                        <a href="index.html" class="menu-title">Home</a>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">Categories</a>
+
+                        <div class="dropdown-panel">
+
+                            <ul class="dropdown-panel-list">
+
+                                <li class="menu-title">
+                                    <a href="#">Ayurvedic Care</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Link Samahan</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Ortho Shield</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Siddhalepa Spray</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Shakthi</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Green Tea</a>
+                                </li>
+
+                            </ul>
+
+                            <ul class="dropdown-panel-list">
+
+                                <li class="menu-title">
+                                    <a href="#">Cosmetics</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Nuturee 400</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Skin White</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Eve Fairness</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Clear Fairness</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Meglow Creams</a>
+                                </li>
+
+                            </ul>
+
+                            <ul class="dropdown-panel-list">
+
+                                <li class="menu-title">
+                                    <a href="#">Personal Care</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Multivitamins</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Fish Oil 100MG</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Skin Treatments
+                                    </a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Test Kits</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Shampoo & Conditioner</a>
+                                </li>
+
+                            </ul>
+
+                            <ul class="dropdown-panel-list">
+
+                                <li class="menu-title">
+                                    <a href="#">VITAMINS & SUPLEMENTS</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Energy Drinks</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Bodybuilding Supplements</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Nutritional Supplements</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Mouse</a>
+                                </li>
+
+                                <li class="panel-list-item">
+                                    <a href="#">Microphone</a>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">Beauty Care</a>
+
+                        <ul class="dropdown-list">
+
+                            <li class="dropdown-item">
+                                <a href="#">Skin Care</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Hair Care</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Beauty Suplements</a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">Baby Care</a>
+
+                        <ul class="dropdown-list">
+
+                            <li class="dropdown-item">
+                                <a href="#">Baby Accessories</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Baby Cream</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Baby Food</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Baby Gift packs</a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">Vitamins & Suplements</a>
+
+                        <ul class="dropdown-list">
+
+                            <li class="dropdown-item">
+                                <a href="#">Energy Drinks</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Bodybuilding Supplements</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Nutritional Supplements</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">Devices</a>
+
+                        <ul class="dropdown-list">
+
+                            <li class="dropdown-item">
+                                <a href="#">Accessories</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Dispensers</a>
+                            </li>
+
+                            <li class="dropdown-item">
+                                <a href="#">Monitors & Diagnostics</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">Blog</a>
+                    </li>
+
+                    <li class="menu-category">
+                        <a href="#" class="menu-title">ORDER TRACKING</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+    </header>
+    <div class="containercontact">
+        <div class="content">
+            <div class="left-side">
+                <div class="address details">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="topic">Address</div>
+                    <div class="text-one">Colombo Sri Lanka</div>
+                </div>
+                <div class="phone details">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="topic">Phone</div>
+                    <div class="text-one">+0123456789</div>
+                </div>
+                <div class="email details">
+                    <i class="fas fa-envelope"></i>
+                    <div class="topic">Email</div>
+                    <div class="text-one">redcrosspharma@gmail.com</div>
+                </div>
+            </div>
+            <div class="right-side">
+                <div class="topic-text">Send us a message</div> <br>
+                <p>If you have any work from me or any types of quries related to my tutorial, you can send me message from here. It's my pleasure to help you.</p> <br>
+                <form action="#">
+                    <div class="input-box">
+                        <input type="text" placeholder="Enter your name">
+                    </div>
+                    <div class="input-box">
+                        <input type="text" placeholder="Enter your email">
+                    </div>
+                    <div class="input-box">
+                        <input type="text" placeholder="Description">
+                    </div>
+                    <div class="input-box message-box">
+
+                    </div>
+                    <div class="button">
+                        <input type="button" value="Send Now">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <footer>
+
+
+
+        <div class="footer-nav">
+
+            <div class="container">
+
+                <ul class="footer-nav-list">
+
+                    <li class="footer-nav-item">
+                        <h2 class="nav-title">Popular Categories</h2>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Ayurvedic Care</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Baby Care</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Personal Care</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Health</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Watches</a>
+                    </li>
+
+                </ul>
+
+                <ul class="footer-nav-list">
+
+                    <li class="footer-nav-item">
+                        <h2 class="nav-title">Products</h2>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Prices drop</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">New products</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Best sales</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Contact us</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Sitemap</a>
+                    </li>
+
+                </ul>
+
+                <ul class="footer-nav-list">
+
+                    <li class="footer-nav-item">
+                        <h2 class="nav-title">Our Company</h2>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Delivery</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Legal Notice</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Terms and conditions</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">About us</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Secure payment</a>
+                    </li>
+
+                </ul>
+
+                <ul class="footer-nav-list">
+
+                    <li class="footer-nav-item">
+                        <h2 class="nav-title">Services</h2>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Prices drop</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">New products</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Best sales</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Contact us</a>
+                    </li>
+
+                    <li class="footer-nav-item">
+                        <a href="#" class="footer-nav-link">Sitemap</a>
+                    </li>
+
+                </ul>
+
+                <ul class="footer-nav-list">
+
+                    <li class="footer-nav-item">
+                        <h2 class="nav-title">Contact</h2>
+                    </li>
+
+                    <li class="footer-nav-item flex">
+                        <div class="icon-box">
+                            <ion-icon name="location-outline"></ion-icon>
+                        </div>
+
+                        <address class="content">
+              419 State 414 Rte
+              Beaver Dams, New York(NY), 14812, USA
+            </address>
+                    </li>
+
+                    <li class="footer-nav-item flex">
+                        <div class="icon-box">
+                            <ion-icon name="call-outline"></ion-icon>
+                        </div>
+
+                        <a href="tel:+607936-8058" class="footer-nav-link">(607) 936-8058</a>
+                    </li>
+
+                    <li class="footer-nav-item flex">
+                        <div class="icon-box">
+                            <ion-icon name="mail-outline"></ion-icon>
+                        </div>
+
+                        <a href="mailto:example@gmail.com" class="footer-nav-link">example@gmail.com</a>
+                    </li>
+
+                </ul>
+
+                <ul class="footer-nav-list">
+
+                    <li class="footer-nav-item">
+                        <h2 class="nav-title">Follow Us</h2>
+                    </li>
+
+                    <li>
+                        <ul class="social-link">
+
+                            <li class="footer-nav-item">
+                                <a href="#" class="footer-nav-link">
+                                    <ion-icon name="logo-facebook"></ion-icon>
+                                </a>
+                            </li>
+
+                            <li class="footer-nav-item">
+                                <a href="#" class="footer-nav-link">
+                                    <ion-icon name="logo-twitter"></ion-icon>
+                                </a>
+                            </li>
+
+                            <li class="footer-nav-item">
+                                <a href="#" class="footer-nav-link">
+                                    <ion-icon name="logo-linkedin"></ion-icon>
+                                </a>
+                            </li>
+
+                            <li class="footer-nav-item">
+                                <a href="#" class="footer-nav-link">
+                                    <ion-icon name="logo-instagram"></ion-icon>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <img src="./assets/images/payment.png" alt="payment method" class="payment-img">
+
+                <p class="copyright">
+                    Copyright &copy; <a href="#">Anon</a> all rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="./assets/js/script.js"></script>
+</body>
+
+</html>
